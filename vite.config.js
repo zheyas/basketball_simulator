@@ -8,4 +8,9 @@ export default defineConfig({
     // three.js большой, чтобы не было лишнего предупреждения при сборке
     chunkSizeWarningLimit: 1000,
   },
+  // Для запуска как Web Service на Render (npm start)
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: ['.onrender.com'],
+  },
 })
