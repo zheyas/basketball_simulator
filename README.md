@@ -37,7 +37,9 @@
 ```
 ├── index.html          # Главная HTML-страница
 ├── index.js            # Основной скрипт с физикой и рендерингом
-├── img/                # Папка с текстурами и изображениями (мяч, пол, стены, щит)
+├── public/img/         # Текстуры (мяч, пол, стены, щит), копируются в сборку как есть
+├── vite.config.js      # Настройки сборки Vite
+├── render.yaml         # Конфигурация деплоя на Render
 └── README.md           # Документация проекта
 ```
 
@@ -55,21 +57,40 @@
 
 ## 🏀 Как запустить
 
-1. Склонируйте репозиторий:
-
 ```bash
-git clone <ваш-репозиторий>
-cd basketball-simulator
+git clone https://github.com/zheyas/basketball_simulator.git
+cd basketball_simulator
+npm install
+npm run dev        # dev-сервер Vite, http://localhost:5173
 ```
 
-2. Откройте `index.html` в браузере (рекомендуется Chrome или Firefox).  
+Продакшен-сборка:
 
-> Для корректной работы с текстурами может понадобиться запуск через локальный сервер, например:
 ```bash
-npx http-server .
+npm run build      # результат в папке dist/
+npm run preview    # локальный просмотр собранной версии
 ```
 
-3. Наслаждайтесь игрой и пробуйте различные броски!
+> Текстуры лежат в `public/img/` — Vite копирует эту папку в `dist/` как есть.
+
+---
+
+## ☁️ Деплой на Render
+
+Проект собирается в статический сайт, поэтому на Render он разворачивается как **Static Site** (бесплатно, раздаётся через CDN). Настройки описаны в `render.yaml`.
+
+**Вариант 1 — Blueprint (через render.yaml):**
+1. Запушьте изменения в GitHub.
+2. В Render: **New → Blueprint**, выберите репозиторий `zheyas/basketball_simulator`.
+3. Render прочитает `render.yaml` и создаст сервис `basketball-simulator`.
+
+**Вариант 2 — вручную:** **New → Static Site**, репозиторий, и укажите:
+- Branch: `develop`
+- Build Command: `npm ci && npm run build`
+- Publish Directory: `dist`
+- Environment: `NODE_VERSION=22`
+
+После каждого пуша в `develop` сайт пересобирается автоматически.
 
 ---
 
